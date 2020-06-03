@@ -1,3 +1,3 @@
 ## Empty Arrays
 
-Arrays in the public API should never be empty (I think; see [testIsMNull](https://github.com/bmsherman/haskell-matlab/blob/446e2108151c0df00171aeff6518bff9b6f78025/test/Test/Engine.hs#L64-L71)). If this is not the case, please open an issue. You can also use the exported `isMNull` function to test, though this was previously unexported, so if you find an actual use for this function I would like to know.
+Arrays in the public API are rarely empty (I think; see [testIsMNull](https://github.com/bmsherman/haskell-matlab/blob/446e2108151c0df00171aeff6518bff9b6f78025/test/Test/Engine.hs#L64-L71)). One case where they can be is after a call to `freeMXArray`. If you notice another such occurrence, please open an issue so we can make sure everything is as safe as possible. You can use the safe-get methods (`mxArrayGetSafe`, `mxArrayGetFirst`, `mxArrayGetLast`) to guard against this possibility.
